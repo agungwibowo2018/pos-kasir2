@@ -4,7 +4,11 @@ import { Pool } from "pg";
 const databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
-  throw new Error("DATABASE_URL is required");
+  throw new Error(
+    "DATABASE_URL is required. Buat file .env di root proyek (lihat .env.example), contoh:\n" +
+      "DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/app_db\n" +
+      "Lalu restart dev server."
+  );
 }
 
 const globalForDb = globalThis as typeof globalThis & {
